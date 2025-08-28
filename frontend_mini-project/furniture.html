@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Furniture Store</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 20px;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(to right, #fdfbfb, #ebedee);
+    }
+
+    h2 {
+      text-align: center;
+      color: #2f3542;
+      font-size: 30px;
+      margin-bottom: 20px;
+    }
+
+    #total {
+      text-align: center;
+      font-size: 22px;
+      font-weight: bold;
+      color: #2c3e50;
+      margin-bottom: 30px;
+    }
+
+    .container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 25px;
+    }
+
+    .card {
+      background-color: #ffffff;
+      border: 2px solid #dfe6e9;
+      border-radius: 16px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+      width: 260px;
+      padding: 20px;
+      text-align: center;
+      transition: transform 0.3s ease;
+    }
+
+    .card:hover {
+      transform: scale(1.03);
+    }
+
+    .card img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-bottom: 15px;
+      border: 2px solid #dcdde1;
+    }
+
+    .caption {
+      font-size: 20px;
+      font-weight: bold;
+      color: #1e272e;
+      margin: 8px 0 4px;
+    }
+
+    .price {
+      font-size: 16px;
+      color: #e84118;
+      margin-bottom: 12px;
+    }
+
+    .quantity-input {
+      width: 50px;
+      padding: 6px;
+      margin-bottom: 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      text-align: center;
+    }
+
+    .add-btn {
+      padding: 10px 16px;
+      background-color: #2ecc71;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 14px;
+      transition: background-color 0.3s;
+    }
+
+    .add-btn:hover {
+      background-color: #27ae60;
+    }
+
+    .home-btn {
+      display: block;
+      margin: 40px auto 0;
+      padding: 10px 20px;
+      font-size: 16px;
+      font-weight: bold;
+      background-color: #2980b9;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .home-btn:hover {
+      background-color: #2471a3;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Available Furniture</h2>
+  <div id="total">Total: ₹0</div>
+
+  <div class="container">
+
+    <div class="card">
+      <img src="https://img.archiexpo.com/images_ae/photo-g/150252-15570546.jpg" alt="Modern Sofa">
+      <div class="caption">Modern Sofa</div>
+      <div class="price" data-price="22000">₹22,000/-</div>
+      <input class="quantity-input" type="number" min="1" value="0" id="qty1">
+      <button class="add-btn" onclick="addToCart(22000, 'qty1')">Add to Cart</button>
+    </div>
+
+    <div class="card">
+      <img src="https://img.freepik.com/premium-photo/dining-table-hd-wallpaper-photographic-image_993236-2759.jpg" alt="Wooden Dining Table">
+      <div class="caption">Dining Table</div>
+      <div class="price" data-price="28000">₹28,000/-</div>
+      <input class="quantity-input" type="number" min="1" value="0" id="qty2">
+      <button class="add-btn" onclick="addToCart(28000, 'qty2')">Add to Cart</button>
+    </div>
+
+    <div class="card">
+      <img src="https://themansionfurniture.com/32829-medium_default/hd-6935-homey-design-accent-chair-victorian-european-classic-design-.jpg" alt="Accent Chair">
+      <div class="caption">Accent Chair</div>
+      <div class="price" data-price="8500">₹8,500/-</div>
+      <input class="quantity-input" type="number" min="1" value="0" id="qty3">
+      <button class="add-btn" onclick="addToCart(8500, 'qty3')">Add to Cart</button>
+    </div>
+
+    <div class="card">
+      <img src="https://i5.walmartimages.com/asr/50536375-d2b1-46e1-a6cf-1c19fa2d4815.f89f90510c5fb8d4ba009edc2b45e953.jpeg" alt="Queen Bed Frame">
+      <div class="caption">Queen Bed</div>
+      <div class="price" data-price="30000">₹30,000/-</div>
+      <input class="quantity-input" type="number" min="1" value="0" id="qty4">
+      <button class="add-btn" onclick="addToCart(30000, 'qty4')">Add to Cart</button>
+    </div>
+
+  </div>
+
+  <button class="home-btn" onclick="goHome()">Back to Home</button>
+
+  <script>
+    let total = 0;
+
+    function addToCart(price, qtyId) {
+      const quantity = parseInt(document.getElementById(qtyId).value);
+      const subtotal = price * quantity;
+      total += subtotal;
+      document.getElementById("total").textContent = `Total: ₹${total}`;
+    }
+
+    function goHome() {
+      window.location.href = "page.html";
+    }
+  </script>
+
+</body>
+</html>

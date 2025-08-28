@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Accessories Store</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 20px;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(to right, #fceabb, #f8b500);
+    }
+
+    h2 {
+      text-align: center;
+      color: #2d3436;
+      font-size: 30px;
+      margin-bottom: 20px;
+    }
+
+    #total {
+      text-align: center;
+      font-size: 22px;
+      font-weight: bold;
+      color: #0b7285;
+      margin-bottom: 30px;
+    }
+
+    .container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 25px;
+    }
+
+    .card {
+      background-color: #ffffff;
+      border: 2px solid #dee2e6;
+      border-radius: 16px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+      width: 260px;
+      padding: 20px;
+      text-align: center;
+      transition: transform 0.3s ease;
+    }
+
+    .card:hover {
+      transform: scale(1.03);
+    }
+
+    .card img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-bottom: 15px;
+      border: 2px solid #dfe6e9;
+    }
+
+    .caption {
+      font-size: 20px;
+      font-weight: bold;
+      color: #6c5ce7;
+      margin: 8px 0 4px;
+    }
+
+    .price {
+      font-size: 16px;
+      color: #d63031;
+      margin-bottom: 12px;
+    }
+
+    .quantity-input {
+      width: 50px;
+      padding: 6px;
+      margin-bottom: 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      text-align: center;
+    }
+
+    .add-btn {
+      padding: 10px 16px;
+      background-color: #1e90ff;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 14px;
+      transition: background-color 0.3s;
+    }
+
+    .add-btn:hover {
+      background-color: #0c7cd5;
+    }
+
+    .home-btn {
+      display: block;
+      margin: 40px auto 0;
+      padding: 10px 20px;
+      font-size: 16px;
+      font-weight: bold;
+      background-color: #00b894;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .home-btn:hover {
+      background-color: #019875;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Accessories for Men & Women</h2>
+  <div id="total">Total: ₹0</div>
+
+  <div class="container">
+
+    <div class="card">
+      <img src="https://images.pexels.com/photos/280250/pexels-photo-280250.jpeg?cs=srgb&dl=pexels-pixabay-280250.jpg&fm=jpg" alt="Men Watch">
+      <div class="caption">Men's Watch</div>
+      <div class="price" data-price="2500">₹2,500/-</div>
+      <input class="quantity-input" type="number" min="1" value="0" id="qty1">
+      <button class="add-btn" onclick="addToCart(2500, 'qty1')">Add to Cart</button>
+    </div>
+
+    <div class="card">
+      <img src="https://media.istockphoto.com/id/1417602445/photo/sunglasses-in-golden-bright-color-in-transparent-plastic-eyewear-top-view-with-shadow-trendy.jpg?s=612x612&w=0&k=20&c=Y4yhFCE_tBZfM9qzQ7A7s8prDbEXnVrTa1xcmIHo1Co=" alt="Women Sunglasses">
+      <div class="caption">Women's Sunglasses</div>
+      <div class="price" data-price="1800">₹1,800/-</div>
+      <input class="quantity-input" type="number" min="1" value="0" id="qty2">
+      <button class="add-btn" onclick="addToCart(1800, 'qty2')">Add to Cart</button>
+    </div>
+
+    <div class="card">
+      <img src="https://t4.ftcdn.net/jpg/09/89/44/89/360_F_989448922_78Lu9oqaVHMpS3ZLhLKPgwAipKEFtZFn.jpg" alt="Leather Wallet">
+      <div class="caption">Leather Wallet</div>
+      <div class="price" data-price="1500">₹1,500/-</div>
+      <input class="quantity-input" type="number" min="1" value="0" id="qty3">
+      <button class="add-btn" onclick="addToCart(1500, 'qty3')">Add to Cart</button>
+    </div>
+
+    <div class="card">
+      <img src="https://img.freepik.com/free-photo/beautiful-elegance-luxury-fashion-women-bag_74190-4900.jpg" alt="Handbag">
+      <div class="caption">Women's Handbag</div>
+      <div class="price" data-price="3200">₹3,200/-</div>
+      <input class="quantity-input" type="number" min="1" value="0" id="qty4">
+      <button class="add-btn" onclick="addToCart(3200, 'qty4')">Add to Cart</button>
+    </div>
+
+  </div>
+
+  <button class="home-btn" onclick="goHome()">Back to Home</button>
+
+  <script>
+    let total = 0;
+
+    function addToCart(price, qtyId) {
+      const quantity = parseInt(document.getElementById(qtyId).value);
+      if (!isNaN(quantity) && quantity > 0) {
+        const subtotal = price * quantity;
+        total += subtotal;
+        document.getElementById("total").textContent = `Total: ₹${total}`;
+      }
+    }
+
+    function goHome() {
+      window.location.href = "page.html"; 
+    }
+  </script>
+
+</body>
+</html>

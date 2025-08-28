@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Weather Data</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #fbc2eb, #a6c1ee);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .weather-container {
+      background: whitesmoke;
+      padding: 40px 30px;
+      border-radius: 25px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+      text-align: center;
+      width: 350px;
+    }
+
+    .search-box {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 25px;
+    }
+
+    .search-box input {
+      flex: 1;
+      padding: 12px 15px;
+      font-size: 16px;
+      border: 2px solid  #ce69cf;
+      border-radius: 25px 0 0 25px;
+      outline: none;
+    }
+
+    .search-box button {
+      padding: 12px 18px;
+      font-size: 16px;
+      background-color:  #ce69cf;
+      color: white;
+      border: 2px solid  #ce69cf;
+      border-radius: 0 25px 25px 0;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .search-box button:hover {
+      background-color: skyblue;
+    }
+
+    .weather-info h2 {
+      margin: 10px 0;
+      color: #222;
+    }
+
+    .weather-info p {
+      margin: 5px 0;
+      font-size: 18px;
+      color: #444;
+    }
+    
+    body.dark-mode {
+  background: #222;
+  color: black;
+  
+}
+
+#modeToggle {
+  padding: 8px 15px;
+  font-size: 14px;
+  cursor: pointer;
+  border-radius: 30px;
+  background-color: #dfb6e0;
+}
+  </style>
+</head>
+<body id="container">
+
+  <div class="weather-container">
+    <div class="input">
+      <h1>weather API</h1>
+   <form class="search-box" onsubmit="return false;">
+      <input type="search" id="inputValue" placeholder="Enter the city name">
+      <button type="submit" id="button">🔍</button>
+    </form>
+  </div>
+
+  <div class="displayweather">
+    <h2 id="name"></h2>
+    <p id="temp"></p>
+    <p id="desc"></p>
+
+</div>
+<div class="top-bar">
+    <button id="modeToggle">Toggle Mode</button>
+  </div>
+  </div>
+
+  <script src="api.js"></script>
+
+</body>
+</html>

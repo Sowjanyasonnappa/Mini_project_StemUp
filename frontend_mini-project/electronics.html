@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="icon" href="icon.jpg.png" type="image/x-icon">
+  <title>Electronics Store</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 20px;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(to right, #f5f7fa, #c3cfe2);
+    }
+
+    h2 {
+      text-align: center;
+      color: #2d3436;
+      font-size: 30px;
+      margin-bottom: 20px;
+    }
+
+    #total {
+      text-align: center;
+      font-size: 22px;
+      font-weight: bold;
+      color: #0984e3;
+      margin-bottom: 30px;
+    }
+
+    .container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 25px;
+    }
+
+    .card {
+      background-color: #ffffff;
+      border: 2px solid #dcdde1;
+      border-radius: 16px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+      width: 260px;
+      padding: 20px;
+      text-align: center;
+      transition: transform 0.3s ease;
+    }
+
+    .card:hover {
+      transform: scale(1.03);
+    }
+
+    .card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-bottom: 15px;
+    }
+
+    .caption {
+      font-size: 20px;
+      font-weight: bold;
+      color: #2c3e50;
+      margin: 8px 0 4px;
+    }
+
+    .price {
+      font-size: 16px;
+      color: #e17055;
+      margin-bottom: 12px;
+    }
+
+    .qty-input {
+      width: 60px;
+      padding: 5px;
+      margin-bottom: 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      text-align: center;
+    }
+
+    .add-btn, .home-btn {
+      padding: 10px 16px;
+      background-color: #0984e3;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 14px;
+      transition: background-color 0.3s;
+    }
+
+    .add-btn:hover, .home-btn:hover {
+      background-color: #74b9ff;
+    }
+
+    .home-btn {
+      display: block;
+      margin: 40px auto 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Electronic Gadgets</h2>
+  <div id="total">Total: ₹0</div>
+
+  <div class="container">
+    <div class="card">
+      <img src="https://m.media-amazon.com/images/I/71d7rfSl0wL._SX679_.jpg" alt="Smartphone">
+      <div class="caption">Samsung Galaxy A15</div>
+      <div class="price" data-price="15999">₹15,999/-</div>
+      <input class="qty-input" type="number" min="1" value="0" />
+      <button class="add-btn" onclick="addToCart(this, 15999)">Add to Cart</button>
+    </div>
+
+    <div class="card">
+      <img src="https://m.media-amazon.com/images/I/61VfL-aiToL._SX679_.jpg" alt="Laptop">
+      <div class="caption">Lenovo IdeaPad Slim 3</div>
+      <div class="price" data-price="36999">₹36,999/-</div>
+      <input class="qty-input" type="number" min="1" value="0" />
+      <button class="add-btn" onclick="addToCart(this, 36999)">Add to Cart</button>
+    </div>
+
+    <div class="card">
+      <img src="https://cdn1.smartprix.com/rx-ibUs7Qqdw-w1200-h1200/bUs7Qqdw.jpg" alt="Earbuds">
+      <div class="caption">boAt Airdopes 141</div>
+      <div class="price" data-price="1299">₹1,299/-</div>
+      <input class="qty-input" type="number" min="1" value="0" />
+      <button class="add-btn" onclick="addToCart(this, 1299)">Add to Cart</button>
+    </div>
+
+    <div class="card">
+      <img src="https://cdn1.smartprix.com/rx-iUFBPqiKF-w1200-h1200/UFBPqiKF.jpg" alt="Smartwatch">
+      <div class="caption">Noise ColorFit Pulse 3</div>
+      <div class="price" data-price="1499">₹1,499/-</div>
+      <input class="qty-input" type="number" min="1" value="0" />
+      <button class="add-btn" onclick="addToCart(this, 1499)">Add to Cart</button>
+    </div>
+  </div>
+
+  <button class="home-btn" onclick="goHome()">Back to Home Page</button>
+
+  <script>
+    let total = 0;
+
+    function addToCart(button, price) {
+      const quantityInput = button.previousElementSibling;
+      const quantity = parseInt(quantityInput.value) || 1;
+      total += price * quantity;
+      document.getElementById("total").textContent = `Total: ₹${total}`;
+    }
+
+    function goHome() {
+      window.location.href = "page.html"; 
+    }
+  </script>
+
+</body>
+</html>

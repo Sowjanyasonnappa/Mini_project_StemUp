@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <link rel="icon" href="icon.jpg.png" type="image/x-icon">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Fashion Store</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 20px;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(to right, #f5f7fa, #c3cfe2);
+    }
+
+    h2 {
+      text-align: center;
+      color: #2d3436;
+      font-size: 30px;
+      margin-bottom: 20px;
+    }
+
+    #total {
+      text-align: center;
+      font-size: 22px;
+      font-weight: bold;
+      color: #0984e3;
+      margin-bottom: 30px;
+    }
+
+    .container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 25px;
+    }
+
+    .card {
+      background-color: #ffffff;
+      border: 2px solid #dee2e6;
+      border-radius: 16px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+      width: 260px;
+      padding: 20px;
+      text-align: center;
+      transition: transform 0.3s ease;
+    }
+
+    .card:hover {
+      transform: scale(1.03);
+    }
+
+    .card img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-bottom: 15px;
+      border: 2px solid #dfe6e9;
+    }
+
+    .caption {
+      font-size: 20px;
+      font-weight: bold;
+      color: #4834d4;
+      margin: 8px 0 4px;
+    }
+
+    .price {
+      font-size: 16px;
+      color: #e74c3c;
+      margin-bottom: 12px;
+    }
+
+    .quantity-input {
+      width: 50px;
+      padding: 6px;
+      margin-bottom: 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      text-align: center;
+    }
+
+    .add-btn {
+      padding: 10px 16px;
+      background-color: #6c5ce7;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 14px;
+      transition: background-color 0.3s;
+    }
+
+    .add-btn:hover {
+      background-color: #4834d4;
+    }
+
+    .home-btn {
+      display: block;
+      margin: 40px auto 0;
+      padding: 10px 20px;
+      font-size: 16px;
+      font-weight: bold;
+      background-color: #00b894;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .home-btn:hover {
+      background-color: #019875;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Trending Fashion</h2>
+  <div id="total">Total: ₹0</div>
+
+  <div class="container">
+
+    <div class="card">
+      <img src="https://i.etsystatic.com/44078850/r/il/30cb9b/5002386700/il_1080xN.5002386700_tour.jpg" alt="T-Shirt">
+      <div class="caption">T-Shirt</div>
+      <div class="price">₹499/-</div>
+      <input class="quantity-input" type="number" min="1" value="0" id="qty1">
+      <button class="add-btn" onclick="addToCart(499, 'qty1')">Add to Cart</button>
+    </div>
+
+    <div class="card">
+      <img src="https://media-photos.depop.com/b1/36520567/1697108218_167499a45ddd4e3482c0e589c6f26785/P0.jpg" alt="Denim Jeans">
+      <div class="caption">Denim Jeans</div>
+      <div class="price">₹999/-</div>
+      <input class="quantity-input" type="number" min="1" value="0" id="qty2">
+      <button class="add-btn" onclick="addToCart(999, 'qty2')">Add to Cart</button>
+    </div>
+
+    <div class="card">
+      <img src="https://tse4.mm.bing.net/th/id/OIP.OPDuXjrHGEMFCZDvc97l-gAAAA?pid=Api&P=0&h=180" alt="Sneakers">
+      <div class="caption">Kurthas</div>
+      <div class="price">₹1499/-</div>
+      <input class="quantity-input" type="number" min="1" value="0" id="qty3">
+      <button class="add-btn" onclick="addToCart(1499, 'qty3')">Add to Cart</button>
+    </div>
+
+    <div class="card">
+      <img src="https://images-na.ssl-images-amazon.com/images/I/7155p8b%2BnBL._AC_UL1280_.jpg" alt="Jacket">
+      <div class="caption">Jacket</div>
+      <div class="price">₹1999/-</div>
+      <input class="quantity-input" type="number" min="1" value="0" id="qty4">
+      <button class="add-btn" onclick="addToCart(1999, 'qty4')">Add to Cart</button>
+    </div>
+
+  </div>
+
+  <button class="home-btn" onclick="goHome()">Back to Home</button>
+
+  <script>
+    let total = 0;
+
+    function addToCart(price, qtyId) {
+      const quantity = parseInt(document.getElementById(qtyId).value);
+      if (!isNaN(quantity) && quantity > 0) {
+        total += price * quantity;
+        document.getElementById("total").textContent = `Total: ₹${total}`;
+      }
+    }
+
+    function goHome() {
+      window.location.href = "page.html";
+    }
+  </script>
+
+</body>
+</html>

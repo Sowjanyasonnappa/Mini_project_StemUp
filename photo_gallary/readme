@@ -1,0 +1,57 @@
+This project is a simple and interactive image gallery built using HTML and CSS.
+
+The basic HTML structure starts with <!DOCTYPE html>, followed by <html>, <head>, and <body> tags.
+
+In the <head>, I included meta tags for character encoding and mobile responsiveness. I added a <title> to name the page and a <link> to set a favicon for the browser tab.
+
+Inside the <body>, I used an <h1> tag with the class h to create a fixed header titled "Image Container". In CSS, the header is styled with:
+
+Brown background using background-color.
+
+White text color using color.
+
+Fixed position at the top with position: fixed.
+
+Full width using width: 100%.
+
+A higher layer with z-index so it stays above other content.
+
+Below the header, I used a <div> with class c as a container for the images. CSS flexbox is applied here with:
+
+display: flex to arrange images in a row.
+
+flex-wrap: wrap to move images to the next line when needed.
+
+justify-content: center to center the content.
+
+A margin at the top to prevent overlap with the fixed header.
+
+Inside this container, I placed several <div> elements that each hold an <img> tag to display individual images. Each of these divs is styled with:
+
+Light blue background color (background-color: aqua).
+
+Fixed width and height to size the cards.
+
+Rounded corners with border-radius.
+
+Shadows for a slight 3D effect using box-shadow.
+
+Padding and margin to create space between cards.
+
+overflow: hidden so that images don’t exceed their container when zoomed.
+
+The <img> tags themselves are styled with:
+
+width: 100% and height: 100% to fill the card.
+
+object-fit: cover so images fit properly without distortion.
+
+A zoom effect on hover using transform: scale(1.5).
+
+transition: transform 0.3s ease for smooth animation.
+
+transform-origin: center so the zoom starts from the middle of the image.
+
+The body of the page has a light background color set with background: lightgoldenrodyellow for better contrast.
+
+Overall, this project demonstrates how to use HTML for structure and CSS for styling and interactivity. Flexbox makes the image layout responsive, and the hover effect adds a dynamic visual experience. The combination of rounded corners, shadows, and fixed headers makes the gallery clean and user-friendly.

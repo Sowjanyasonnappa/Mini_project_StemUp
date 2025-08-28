@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" href="icon.jpg.png" type="image/x-icon">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CK Stuffs</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(120deg, #ff9a9e, #fad0c4, #a18cd1, #fbc2eb, #8fd3f4);
+      background-size: 300% 300%;
+      animation: gradientShift 12s ease infinite;
+      padding: 20px;
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+    }
+
+    .logo img {
+      height: 50px;
+      margin-right: 10px;
+    }
+
+    .logo span {
+      font-size: 28px;
+      font-weight: bold;
+      color: #2c3e50;
+    }
+
+    .search-bar-wrapper {
+      display: flex;
+      justify-content: center;
+      margin: 20px 0 40px;
+    }
+
+    .search-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-box input[type="search"] {
+      width: 500px;
+      height: 50px;
+      padding: 0 20px;
+      font-size: 18px;
+      border: 2px solid #ccc;
+      border-radius: 30px;
+      outline: none;
+    }
+
+    .search-box button {
+      position: absolute;
+      right: 8px;
+      height: 36px;
+      width: 36px;
+      border: none;
+      background: none;
+      padding: 0;
+      cursor: pointer;
+    }
+
+    .search-box button img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .image-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 25px;
+    }
+
+    .card {
+      width: 200px;
+      text-align: center;
+    }
+
+    .card img {
+      width: 100%;
+      height: 280px;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 5px solid transparent;
+      background: linear-gradient(#fff, #fff) padding-box,
+                  linear-gradient(45deg, #6a11cb, black) border-box;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card img:hover {
+      transform: scale(1.1);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+    }
+
+    .caption {
+      margin-top: 10px;
+      font-weight: bold;
+      font-size: 16px;
+      color: #34495e;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <div class="logo">
+      <img src="icon.jpg.png" alt="CK Logo" />
+      <span>CK Stuffs</span>
+    </div>
+  </div>
+
+  <div class="search-bar-wrapper">
+    <form class="search-box" onsubmit="event.preventDefault(); alert('Searching...')">
+      <input type="search" placeholder="Search products..." />
+      <button type="submit">
+        <img src="https://tse2.mm.bing.net/th/id/OIP.gup6oIX3PLKz0tdX66MrKQHaHa?pid=Api&P=0&h=180" alt="Search Icon" />
+      </button>
+    </form>
+  </div>
+
+  <div class="image-container">
+    <a href="medicine.html">
+      <div class="card">
+        <img src="https://st2.depositphotos.com/1576106/9950/i/950/depositphotos_99504472-stock-photo-variety-medicines-and-syringes.jpg" alt="Medicines">
+        <div class="caption">Medicines</div>
+      </div>
+    </a>
+
+    <a href="fashion.html">
+      <div class="card">
+        <img src="https://c1.peakpx.com/wallpaper/573/909/315/store-clothes-clothing-line-fashion-wallpaper.jpg" alt="Fashions">
+        <div class="caption">Fashions</div>
+      </div>
+    </a>
+
+    <a href="shoes.html">
+      <div class="card">
+        <img src="https://c0.wallpaperflare.com/preview/833/512/948/shoes-shoe-store-rack.jpg" alt="Shoes">
+        <div class="caption">Shoes</div>
+      </div>
+    </a>
+
+    <a href="electronics.html">
+      <div class="card">
+        <img src="https://img.freepik.com/premium-photo/futuristic-gadgets-showcase-lineup-sleek-modern-technological-devices_977107-682.jpg?w=360" alt="Electronics">
+        <div class="caption">Electronics</div>
+      </div>
+    </a>
+
+    <a href="camera.html">
+      <div class="card">
+        <img src="https://www.bhphotovideo.com/images/images2500x2500/canon_1263c006_eos_80d_dslr_camera_1225877.jpg" alt="Cameras">
+        <div class="caption">Cameras</div>
+      </div>
+    </a>
+
+    <a href="furniture.html">
+      <div class="card">
+        <img src="https://tse2.mm.bing.net/th/id/OIP.ijd2JAP0KgYR2Pob0KQ6ZAHaHa?pid=Api&P=0&h=180" alt="Furniture">
+        <div class="caption">Furniture</div>
+      </div>
+    </a>
+
+    <a href="sports.html">
+      <div class="card">
+        <img src="https://img.freepik.com/free-photo/sports-tools_53876-138077.jpg" alt="Sports">
+        <div class="caption">Sports</div>
+      </div>
+    </a>
+
+    <a href="accessories.html">
+      <div class="card">
+        <img src="https://wallpaperaccess.com/full/4571410.jpg" alt="Mobile Accessories">
+        <div class="caption">Mobile Accessories</div>
+      </div>
+    </a>
+
+    <a href="decor.html">
+      <div class="card">
+        <img src="https://tse1.mm.bing.net/th/id/OIP.jBTDz91Ya_w3qfxTop5VFAHaE7?pid=Api&P=0&h=180" alt="Home Decor">
+        <div class="caption">Home Decor</div>
+      </div>
+    </a>
+
+    <a href="toys.html">
+      <div class="card">
+        <img src="https://img.freepik.com/premium-photo/construction-toys-hd-8k-wallpaper-stock-photographic-image_915071-62288.jpg" alt="Toys">
+        <div class="caption">Toys</div>
+      </div>
+    </a>
+  </div>
+
+</body>
+</html>

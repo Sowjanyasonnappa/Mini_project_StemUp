@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <link rel="icon" href="icon.jpg.png" type="image/x-icon">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Shoes Store</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 20px;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(to right, #fdfcfb, #e2d1c3);
+    }
+
+    h2 {
+      text-align: center;
+      color: #2d3436;
+      font-size: 30px;
+      margin-bottom: 20px;
+    }
+
+    #total {
+      text-align: center;
+      font-size: 22px;
+      font-weight: bold;
+      color: #d35400;
+      margin-bottom: 30px;
+    }
+
+    .container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 25px;
+    }
+
+    .card {
+      background-color: #ffffff;
+      border: 2px solid #ccc;
+      border-radius: 16px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+      width: 260px;
+      padding: 20px;
+      text-align: center;
+      transition: transform 0.3s ease;
+    }
+
+    .card:hover {
+      transform: scale(1.03);
+    }
+
+    .card img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-bottom: 15px;
+      border: 2px solid #e0e0e0;
+    }
+
+    .caption {
+      font-size: 20px;
+      font-weight: bold;
+      color: #2c3e50;
+      margin: 8px 0 4px;
+    }
+
+    .price {
+      font-size: 16px;
+      color: #e74c3c;
+      margin-bottom: 12px;
+    }
+
+    .qty-input {
+      width: 60px;
+      padding: 5px;
+      margin-bottom: 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      text-align: center;
+    }
+
+    .add-btn, .home-btn {
+      padding: 10px 16px;
+      background-color: #d35400;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 14px;
+      transition: background-color 0.3s;
+    }
+
+    .add-btn:hover, .home-btn:hover {
+      background-color: #e67e22;
+    }
+
+    .home-btn {
+      display: block;
+      margin: 40px auto 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Available Shoes</h2>
+
+  <div id="total">Total: ₹0</div>
+
+  <div class="container">
+    <div class="card">
+      <img src="https://sneakernews.com/wp-content/uploads/2022/10/nike-dunk-low-white-pure-platinum-dv0831-101-1.jpg" alt="Nike Dunk Low">
+      <div class="caption">Nike Dunk Low</div>
+      <div class="price" data-price="7499">₹7499/-</div>
+      <input class="qty-input" type="number" min="1" value="0" />
+      <button class="add-btn" onclick="addToCart(this, 7499)">Add to Cart</button>
+    </div>
+
+    <div class="card">
+      <img src="https://assets.adidas.com/images/h_840,f_auto,q_auto,fl_lossy,c_fill,g_auto/4a46e180c40643c8b436af9c017a4615_9366/adidas_Originals_Samba_Shoes_Green_ID2054_01_standard.jpg" alt="Adidas Samba">
+      <div class="caption">Adidas Samba</div>
+      <div class="price" data-price="6999">₹6999/-</div>
+      <input class="qty-input" type="number" min="1" value="0" />
+      <button class="add-btn" onclick="addToCart(this, 6999)">Add to Cart</button>
+    </div>
+
+    <div class="card">
+      <img src="https://static.nike.com/a/images/t_PDP_1280_v1/f_auto,q_auto:eco/87600cfa-b9c3-4901-bec2-7faa0ddffec2/air-max-270-womens-shoes-Pgb94t.png" alt="Nike Air Max 270">
+      <div class="caption">Nike Air Max 270</div>
+      <div class="price" data-price="8999">₹8999/-</div>
+      <input class="qty-input" type="number" min="1" value="0" />
+      <button class="add-btn" onclick="addToCart(this, 8999)">Add to Cart</button>
+    </div>
+
+    <div class="card">
+      <img src="https://images.journeys.com/images/products/1_660859_FS_THERO.JPG" alt="Puma Sneakers">
+      <div class="caption">Puma Sneakers</div>
+      <div class="price" data-price="5999">₹5999/-</div>
+      <input class="qty-input" type="number" min="1" value="0" />
+      <button class="add-btn" onclick="addToCart(this, 5999)">Add to Cart</button>
+    </div>
+  </div>
+
+  <button class="home-btn" onclick="goHome()">Back to Home Page</button>
+
+  <script>
+    let total = 0;
+
+    function addToCart(button, price) {
+      const quantityInput = button.previousElementSibling;
+      const quantity = parseInt(quantityInput.value) || 1;
+      total += price * quantity;
+      document.getElementById("total").textContent = `Total: ₹${total}`;
+    }
+
+    function goHome() {
+      window.location.href = "page.html"; 
+    }
+  </script>
+
+</body>
+</html>

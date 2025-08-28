@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="icon" href="camera-icon.png" type="image/png">
+  <title>Camera Store</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 20px;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(to right, #e0eafc, #cfdef3);
+    }
+
+    h2 {
+      text-align: center;
+      color: #2d3436;
+      font-size: 30px;
+      margin-bottom: 20px;
+    }
+
+    #total {
+      text-align: center;
+      font-size: 22px;
+      font-weight: bold;
+      color: #0b7285;
+      margin-bottom: 30px;
+    }
+
+    .container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 25px;
+    }
+
+    .card {
+      background-color: #ffffff;
+      border: 2px solid #dee2e6;
+      border-radius: 16px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+      width: 260px;
+      padding: 20px;
+      text-align: center;
+      transition: transform 0.3s ease;
+    }
+
+    .card:hover {
+      transform: scale(1.03);
+    }
+
+    .card img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-bottom: 15px;
+      border: 2px solid #dfe6e9;
+    }
+
+    .caption {
+      font-size: 20px;
+      font-weight: bold;
+      color: #1e3799;
+      margin: 8px 0 4px;
+    }
+
+    .price {
+      font-size: 16px;
+      color: #d63031;
+      margin-bottom: 12px;
+    }
+
+    .quantity-input {
+      width: 50px;
+      padding: 6px;
+      margin-bottom: 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      text-align: center;
+    }
+
+    .add-btn {
+      padding: 10px 16px;
+      background-color: #1e90ff;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 14px;
+      transition: background-color 0.3s;
+    }
+
+    .add-btn:hover {
+      background-color: #0c7cd5;
+    }
+
+    .home-btn {
+      display: block;
+      margin: 40px auto 0;
+      padding: 10px 20px;
+      font-size: 16px;
+      font-weight: bold;
+      background-color: #00b894;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .home-btn:hover {
+      background-color: #019875;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Available Cameras</h2>
+  <div id="total">Total: ₹0</div>
+
+  <div class="container">
+
+    <div class="card">
+      <img src="https://www.bhphotovideo.com/images/images2500x2500/canon_1263c006_eos_80d_dslr_camera_1225877.jpg" alt="Canon DSLR">
+      <div class="caption">Canon DSLR</div>
+      <div class="price" data-price="35000">₹35,000/-</div>
+      <input class="quantity-input" type="number" min="1" value="0" id="qty1">
+      <button class="add-btn" onclick="addToCart(35000, 'qty1')">Add to Cart</button>
+    </div>
+
+    <div class="card">
+      <img src="https://pisces.bbystatic.com/image2/BestBuy_US/images/products/6324/6324859ld.jpg" alt="Sony Alpha">
+      <div class="caption">Sony Alpha</div>
+      <div class="price" data-price="48000">₹48,000/-</div>
+      <input class="quantity-input" type="number" min="1" value="0" id="qty2">
+      <button class="add-btn" onclick="addToCart(48000, 'qty2')">Add to Cart</button>
+    </div>
+
+    <div class="card">
+      <img src="https://www.imaging-resource.com/PRODS/fuji-x-t4/ZPR-xt4-frontAngleGrip.jpg" alt="Fujifilm XT4">
+      <div class="caption">Fujifilm XT4</div>
+      <div class="price" data-price="52000">₹52,000/-</div>
+      <input class="quantity-input" type="number" min="1" value="0" id="qty3">
+      <button class="add-btn" onclick="addToCart(52000, 'qty3')">Add to Cart</button>
+    </div>
+
+    <div class="card">
+      <img src="https://e1.pxfuel.com/desktop-wallpaper/628/328/desktop-wallpaper-nikon-d5600-right-side-nikon-d5600.jpg" alt="Nikon D5600">
+      <div class="caption">Nikon D5600</div>
+      <div class="price" data-price="42000">₹42,000/-</div>
+      <input class="quantity-input" type="number" min="1" value="0" id="qty4">
+      <button class="add-btn" onclick="addToCart(42000, 'qty4')">Add to Cart</button>
+    </div>
+
+  </div>
+
+  <button class="home-btn" onclick="goHome()">Back to Home</button>
+
+  <script>
+    let total = 0;
+
+    function addToCart(price, qtyId) {
+      const quantity = parseInt(document.getElementById(qtyId).value);
+      const subtotal = price * quantity;
+      total += subtotal;
+      document.getElementById("total").textContent = `Total: ₹${total}`;
+    }
+
+    function goHome() {
+      window.location.href = "page.html"; 
+    }
+  </script>
+
+</body>
+</html>

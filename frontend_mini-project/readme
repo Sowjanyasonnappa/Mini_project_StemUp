@@ -1,0 +1,83 @@
+# CK Stuff – E-Commerce Mini Project
+
+## 📋 Project Overview
+
+**CK Stuff** is a basic front-end e-commerce project built using HTML, CSS, and JavaScript. It simulates a shopping platform that allows users to browse categories like electronics, accessories, cameras, and home decor, with interactive add-to-cart functionality and a responsive design.
+
+---
+
+## 🗂️ Pages in the Project
+
+### 1. `main.html` – 🧑‍💻 Login Page
+- Acts as the entry point to the website.
+- Includes:
+  - Stylish login form with username and password.
+  - Redirects to `page.html` (assumed to be the main dashboard).
+- Use of animated background and gradients enhances visual appeal.
+
+### 2. `accessories.html` – 🕶️ Accessories Store
+- Displays a variety of accessories (watches, sunglasses, wallets, handbags).
+- Users can:
+  - Select quantity.
+  - Click "Add to Cart" to calculate total.
+- Has a "Back to Home" button to return to the main menu.
+
+### 3. `camera.html` – 📷 Camera Store
+- Lists different cameras like Canon, Sony, Nikon, etc.
+- Features:
+  - Dynamic price calculation based on quantity.
+  - Simple and clean layout with a consistent card structure.
+
+### 4. `decor.html` – 🪴 Home Décor
+- Features items like wall art, table lamps, flower vases, cushion sets.
+- Colorful gradient background and hover effects.
+- Total cost is dynamically calculated.
+
+### 5. `electronics.html` – 📱 Electronics Store
+- Displays items like smartphones, laptops, earbuds, and smartwatches.
+- Uses `this` in the event handler to efficiently capture button-related quantity input.
+- Clear structure with subtle color themes and image previews.
+
+---
+
+## ⚙️ Technologies Used
+
+- **HTML5** – Page structure and layout.
+- **CSS3** – Styling, animations, responsive cards, buttons, and gradients.
+- **JavaScript** – DOM manipulation, cart calculation, button interaction, redirection.
+
+---
+
+## ✅ Features
+
+- Add-to-cart functionality with live total calculation.
+- Multiple category pages with consistent layout.
+- Smooth UI transitions and styling.
+- Fully responsive layouts using Flexbox.
+- Back-to-home navigation on each subpage.
+
+---
+
+## 🚀 How to Use
+
+1. Open `main.html` in a browser (via VS Code Live Server or any local server).
+2. Log in with any credentials to access the main page.
+3. From the main dashboard (`page.html`), navigate to various categories.
+4. Browse, choose quantity, and add items to the cart.
+5. View total cost dynamically.
+6. Use "Back to Home" to return to the main menu.
+
+---
+
+## 📌 Suggested Improvements
+
+- Add a `page.html` file as the main dashboard linking to each product page.
+- Create a shared JavaScript file for reusable functions (e.g., cart handling).
+- Store cart data using `localStorage` or session.
+- Add a signup page and validation logic.
+- Implement real checkout/payment simulation.
+
+---
+
+## 📁 Folder Structure (Recommended)
+

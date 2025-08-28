@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+   <link rel="icon" href="icon.jpg.png" type="image/x-icon">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>signup form</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body,
+    html {
+      height: 100%;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    form {
+      background: linear-gradient(to bottom right, #ffffff, #ffe0e0);
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+      display: inline-block;
+      max-width: 350px;
+    }
+
+    h3 {
+      color: #ff5f6d;
+      background: -webkit-linear-gradient(left, #ff5f6d, #ffc371);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-size: 20px;
+      margin-bottom: 12px;
+      text-align: center;
+    }
+
+    label {
+      font-weight: bold;
+      color: #444;
+      font-size: 13px;
+      display: inline-block;
+      margin-bottom: 2px;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    select {
+      width: 250px;
+      padding: 7px 10px;
+      margin-bottom: 10px;
+      border: 2px solid #ffc1c1;
+      border-radius: 6px;
+      outline: none;
+      font-size: 13px;
+    }
+
+    input[type="text"]:focus,
+    input[type="email"]:focus,
+    input[type="password"]:focus,
+    select:focus {
+      border-color: #ff5f6d;
+      box-shadow: 0 0 4px #ffc371;
+    }
+
+    input[type="submit"],
+    input[type="reset"] {
+      padding: 7px 18px;
+      margin-top: 8px;
+      margin-right: 5px;
+      border: none;
+      border-radius: 6px;
+      background-image: linear-gradient(to right, #ff6a00, #ee0979);
+      color: white;
+      font-weight: bold;
+      font-size: 13px;
+      cursor: pointer;
+      box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2);
+    }
+
+    input[type="submit"]:hover,
+    input[type="reset"]:hover {
+      background-image: linear-gradient(to right, #ee0979, #ff6a00);
+    }
+
+    select {
+      width: 270px;
+    }
+
+    br {
+      line-height: 0;
+    }
+  </style>
+</head>
+
+<body>
+  <form action="main.html">
+    <div>
+      <h3>Signup details</h3>
+      <label>Enter your name:</label><br />
+      <input type="text" placeholder="" /><br />
+      <label>Enter your Email:</label><br />
+      <input type="email" placeholder="" /><br />
+      <label>Enter your password:</label><br />
+      <input type="password" placeholder="" /><br />
+      <label>Conform password:</label><br />
+      <input type="password" placeholder="" /><br />
+      <label for="gender">Select Gender:</label><br />
+      <select id="gender" name="gender">
+        <option value="">--Select--</option>
+        <option value="male">Male</option>
+        <option value="female">Female</option>
+        <option value="other">Other</option>
+      </select><br />
+      <input type="submit" />
+      <input type="reset" />
+    </div>
+  </form>
+</body>
+</html>
